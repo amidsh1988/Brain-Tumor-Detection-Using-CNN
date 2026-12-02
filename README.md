@@ -2,7 +2,7 @@
 
 A master's thesis research project on **binary brain MRI tumor classification**. The central contribution is a **custom convolutional neural network (CNN) designed and trained from scratch by the researcher** for this dataset. Three pretrained CNN architectures were then used through transfer learning as comparison baselines.
 
-The purpose of the experiments was to evaluate the proposed custom CNN against established pretrained architectures on the same brain MRI classification task.
+The purpose of the experiments was to evaluate the proposed custom CNN against established pretrained architectures on the same brain MRI classification task. Both notebooks download the same dataset source, but each notebook creates its own randomized train/validation/test split. Therefore, the saved notebook test metrics are not a strictly controlled head-to-head comparison on an identical held-out test set.
 
 ## Research design
 
@@ -24,11 +24,11 @@ To compare the custom CNN with transfer-learning approaches, the thesis also eva
 2. **Inception-v3**
 3. **Inception-ResNet-v2**
 
-These models are pretrained feature extractors; a task-specific classification head is trained for the brain MRI binary-classification task. They are comparison models, not the original proposed CNN.
+These are pretrained architectures used as transfer-learning comparison models, not the original proposed CNN. In the supplied TensorFlow Hub notebook, the selected backbone provides image features and a task-specific classification head is trained for binary classification. In the saved Inception-v3 run, the pretrained feature extractor is frozen (`do_fine_tuning = False`), so only the added classification head is trained.
 
 Implementation: [`notebooks/02_transfer_learning_pretrained_cnn.ipynb`](notebooks/02_transfer_learning_pretrained_cnn.ipynb)
 
-The supplied transfer-learning notebook has a TensorFlow Hub model selector that supports all three thesis architectures. Its saved execution selected **Inception-v3**. The recorded test metrics in that notebook therefore belong to the Inception-v3 run. The thesis reports comparative results for ResNet-v2-152 and Inception-ResNet-v2 as well, but separate saved execution outputs for those two models were not supplied with the project files.
+The supplied transfer-learning notebook's TensorFlow Hub selector includes all three thesis architectures (`resnet_v2_152`, `inception_v3` and `inception_resnet_v2`). Its saved execution selected **Inception-v3**. The recorded test metrics in that notebook therefore belong only to the Inception-v3 run. Although the thesis reports results for ResNet-v2-152 and Inception-ResNet-v2, the supplied project files do not contain saved execution outputs or separate result logs for those two architectures. Selecting either model in the notebook would be a new experiment, not a reproduction of a saved run.
 
 ## Results reported in the thesis
 
@@ -75,9 +75,9 @@ The notebooks use a brain MRI image dataset with two class folders:
 - `no`: no tumor
 - `yes`: tumor
 
-Images are resized to 299 × 299 pixels for the saved Custom CNN and Inception-v3 experiments and pixel values are rescaled to [0, 1]. The saved notebook outputs show 2,550 training images, 224 validation images and 226 test images.
+The source archive contains 3,000 images: 1,500 in each class (`yes` and `no`). Images are resized to 299 × 299 pixels for the saved Custom CNN and Inception-v3 experiments, and pixel values are rescaled to [0, 1]. Data augmentation is disabled in the saved runs. The saved notebook outputs show 2,550 training images, 224 validation images and 226 test images (with 113 images from each class in the test set).
 
-The data split is randomized and the original splitting function does not set a fixed random seed. A new run can therefore produce a different split and different metrics. Verify the dataset source, access permissions, license and terms of use before downloading or using it. The dataset itself is not redistributed in this repository.
+The split is randomized and the splitting function does not set a fixed random seed. Each notebook performs its own split; the two saved experiments should therefore not be interpreted as having been evaluated on an identical test set. A new run can produce a different split and different metrics. The thesis identifies the dataset with Ahmed Hamada's brain-tumor MRI dataset; the supplied notebooks download an archive using a Google Drive file ID. Verify the dataset's provenance, access permissions, license and terms of use before downloading or using it. The dataset itself is not redistributed in this repository.
 
 ## Repository structure
 
@@ -108,7 +108,7 @@ The notebooks were originally developed for Google Colab.
 4. Confirm that the dataset download works and that you are authorized to use the dataset.
 5. For the transfer-learning notebook, select the desired TensorFlow Hub backbone. The saved run uses `inception_v3`; select `resnet_v2_152` or `inception_resnet_v2` only when conducting a separate comparison run and save its results separately.
 
-The notebooks retain the original experiment approach but their explanatory text, comments, selected execution issues and prediction examples have been cleaned up. Modern Colab environments may still require dependency/API compatibility adjustments because the original experiments used older TensorFlow-era packages.
+The notebooks retain the original experiment approach while their explanatory text, comments and prediction examples have been cleaned up. The saved experiments used TensorFlow 2.7.0 and TensorFlow Hub 0.12.0 in the original Colab environment. Modern Colab environments may require dependency/API compatibility adjustments; the current notebooks have not been fully re-executed in a modern runtime as part of this repository review.
 
 ## Limitations and responsible use
 
