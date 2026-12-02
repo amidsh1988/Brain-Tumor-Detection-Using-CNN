@@ -1,29 +1,83 @@
-# Brain Tumor Detection Using Convolutional Neural Networks
+# Brain Tumor Detection in MRI Images Using CNN
 
-A research project accompanying the M.Sc. thesis **“Brain Tumor Detection in MRI Images Using Convolutional Neural Networks.”** The project investigates binary classification of brain MRI images into the `tumor` (`yes`) and `no_tumor` (`no`) classes.
+A master's thesis research project on **binary brain MRI tumor classification**. The central contribution is a **custom convolutional neural network (CNN) designed and trained from scratch by the researcher** for this dataset. Three pretrained CNN architectures were then used through transfer learning as comparison baselines.
 
-The repository preserves the original research notebooks. The notebooks have been renamed and organized for clarity; their model code and recorded experiment outputs have not been rewritten.
+The purpose of the experiments was to evaluate the proposed custom CNN against established pretrained architectures on the same brain MRI classification task.
 
-## Research overview
+## Research design
 
-The thesis investigates a CNN-based approach to brain MRI image classification and compares a CNN trained from scratch with transfer learning using pretrained image feature extractors.
+The project follows two complementary experimental tracks:
 
-The thesis compares the proposed CNN with **three pretrained architectures** using transfer learning:
+### 1. Proposed model: custom CNN trained from scratch
+
+A six-convolution-layer CNN was designed for this research and trained on the brain MRI dataset. Its convolutional feature extractor uses increasing filter counts (16, 32, 64, 128, 256 and 512), followed by a 1,024-unit dense layer, dropout, and a sigmoid output for binary classification.
+
+This is the **researcher's own model** and the primary method proposed in the thesis. It is not a pretrained architecture and does not start from ImageNet weights.
+
+Implementation: [`notebooks/01_custom_cnn_from_scratch.ipynb`](notebooks/01_custom_cnn_from_scratch.ipynb)
+
+### 2. Comparison models: three pretrained CNN architectures
+
+To compare the custom CNN with transfer-learning approaches, the thesis also evaluates these three pretrained architectures:
 
 1. **ResNet-v2-152**
 2. **Inception-v3**
 3. **Inception-ResNet-v2**
 
-The thesis abstract reports accuracy figures of 98% for ResNet-v2-152, 98% for Inception-v3 and 97% for Inception-ResNet-v2, compared with 99% for the proposed CNN. These are figures reported by the thesis and are not independently reproduced by the supplied notebooks.
+These models are pretrained feature extractors; a task-specific classification head is trained for the brain MRI binary-classification task. They are comparison models, not the original proposed CNN.
 
-Two experiment notebooks are included:
+Implementation: [`notebooks/02_transfer_learning_pretrained_cnn.ipynb`](notebooks/02_transfer_learning_pretrained_cnn.ipynb)
 
-| Notebook | Experiment | Recorded test accuracy | Recorded ROC-AUC |
-|---|---|---:|---:|
-| `01_custom_cnn.ipynb` | CNN trained from scratch | 96.90% | 0.9879 |
-| `02_transfer_learning_inception_v3.ipynb` | TensorFlow Hub Inception-v3 feature extractor with a task-specific classifier | 98.67% | 0.9958 |
+The supplied transfer-learning notebook has a TensorFlow Hub model selector that supports all three thesis architectures. Its saved execution selected **Inception-v3**. The recorded test metrics in that notebook therefore belong to the Inception-v3 run. The thesis reports comparative results for ResNet-v2-152 and Inception-ResNet-v2 as well, but separate saved execution outputs for those two models were not supplied with the project files.
 
-**Important:** These values are taken from the saved outputs in the uploaded notebooks. They are not claims of independently reproduced results. The thesis abstract reports different rounded/comparative results; consult the original experimental setup before treating the thesis and notebook figures as directly comparable.
+## Results reported in the thesis
+
+The thesis abstract reports the following rounded accuracy comparison:
+
+| Model | Role in the research | Accuracy reported in thesis abstract |
+|---|---|---:|
+| Custom CNN | Proposed model trained from scratch | 99% |
+| ResNet-v2-152 | Pretrained comparison model | 98% |
+| Inception-v3 | Pretrained comparison model | 98% |
+| Inception-ResNet-v2 | Pretrained comparison model | 97% |
+
+These values are transcribed from the thesis abstract. The thesis's experimental-results chapter also includes training/validation figures and a broader metrics table. Results from different sections should not be assumed to use identical splits or evaluation conditions.
+
+## Metrics in the supplied notebook executions
+
+The uploaded notebooks contain saved outputs from two runs:
+
+| Notebook execution | Test accuracy | ROC-AUC | Test images |
+|---|---:|---:|---:|
+| Custom CNN trained from scratch | 96.90% | 0.9879 | 226 |
+| Inception-v3 transfer-learning run | 98.67% | 0.9958 | 226 |
+
+The saved outputs also show the following confusion matrices:
+
+**Custom CNN**
+```text
+[[109   4]
+ [  3 110]]
+```
+
+**Inception-v3**
+```text
+[[111   2]
+ [  1 112]]
+```
+
+The notebook test metrics above are copied from the saved notebook outputs; they are not claimed to be a fresh reproduction. The abstract's rounded accuracy figures and the saved notebook test metrics are reported separately to avoid conflating them.
+
+## Dataset and preprocessing
+
+The notebooks use a brain MRI image dataset with two class folders:
+
+- `no`: no tumor
+- `yes`: tumor
+
+Images are resized to 299 × 299 pixels for the saved Custom CNN and Inception-v3 experiments and pixel values are rescaled to [0, 1]. The saved notebook outputs show 2,550 training images, 224 validation images and 226 test images.
+
+The data split is randomized and the original splitting function does not set a fixed random seed. A new run can therefore produce a different split and different metrics. Verify the dataset source, access permissions, license and terms of use before downloading or using it. The dataset itself is not redistributed in this repository.
 
 ## Repository structure
 
@@ -34,8 +88,8 @@ Brain-Tumor-Detection-Using-CNN/
 ├── .gitignore
 ├── CITATION.cff
 ├── notebooks/
-│   ├── 01_custom_cnn.ipynb
-│   └── 02_transfer_learning_inception_v3.ipynb
+│   ├── 01_custom_cnn_from_scratch.ipynb
+│   └── 02_transfer_learning_pretrained_cnn.ipynb
 ├── docs/
 │   └── research_summary.md
 ├── results/
@@ -44,96 +98,34 @@ Brain-Tumor-Detection-Using-CNN/
     └── README.md
 ```
 
-## Experiments
+## Run the notebooks
 
-### 1. CNN trained from scratch
+The notebooks were originally developed for Google Colab.
 
-The first notebook defines and trains a sequential convolutional neural network. Its active model path uses convolutional layers with increasing filter counts (16, 32, 64, 128, 256 and 512), ReLU activations, max-pooling, and a binary classification output. The notebook also contains helper functions for residual blocks, but those blocks are commented out in the active model definition.
+1. Open the notebook in Google Colab.
+2. Select a runtime (GPU acceleration is recommended, but not guaranteed to be available).
+3. Run the cells in order.
+4. Confirm that the dataset download works and that you are authorized to use the dataset.
+5. For the transfer-learning notebook, select the desired TensorFlow Hub backbone. The saved run uses `inception_v3`; select `resnet_v2_152` or `inception_resnet_v2` only when conducting a separate comparison run and save its results separately.
 
-Recorded test evaluation:
-- Test accuracy: **0.9690**
-- ROC-AUC: **0.9879**
-- Test samples: **226**
-- Confusion matrix (as printed in the notebook): `[[109, 4], [3, 110]]`
+The notebooks retain the original experiment approach but their explanatory text, comments, selected execution issues and prediction examples have been cleaned up. Modern Colab environments may still require dependency/API compatibility adjustments because the original experiments used older TensorFlow-era packages.
 
-### 2. Transfer learning with pretrained architectures
-
-The thesis compares three pretrained CNN architectures:
-
-- **ResNet-v2-152** — a 152-layer residual network.
-- **Inception-v3** — an Inception-family convolutional architecture.
-- **Inception-ResNet-v2** — combines Inception modules with residual connections.
-
-The supplied transfer-learning notebook implements **Inception-v3** using the TensorFlow Hub feature-vector module (`inception_v3/feature_vector/5`). The feature extractor is configured as non-trainable (`do_fine_tuning = False`); a task-specific classifier is placed on top and trained for binary classification.
-
-The thesis also reports experiments with ResNet-v2-152 and Inception-ResNet-v2, but separate runnable notebooks for those two architectures were not among the files supplied for this repository. They are documented as thesis experiments, not as runnable implementations included here.
-
-Recorded test evaluation:
-- Test accuracy: **0.9867**
-- ROC-AUC: **0.9958**
-- Test samples: **226**
-- Confusion matrix (as printed in the notebook): `[[111, 2], [1, 112]]`
-
-### Pretrained-model accuracy reported in the thesis abstract
-
-| Architecture | Thesis-reported accuracy |
-|---|---:|
-| ResNet-v2-152 | 98% |
-| Inception-v3 | 98% |
-| Inception-ResNet-v2 | 97% |
-| Proposed custom CNN | 99% |
-
-These rounded figures are transcribed from the thesis abstract. The thesis's experimental-results chapter also includes training/validation results and a broader evaluation table; these figures should not be assumed to represent the same evaluation split as the saved notebook test metrics.
-
-## Dataset and preprocessing
-
-The notebooks download a brain-tumor image archive from a Google Drive file ID embedded in the original code. The archive is expected to contain `yes` and `no` image folders.
-
-The notebooks:
-- discard zero-length files;
-- randomly split each class into training, validation and test subsets;
-- resize images to **299 × 299** pixels;
-- rescale pixel values by `1./255`;
-- use binary class labels (`no`, `yes`).
-
-The saved notebook outputs show 3,000 images in total before splitting, with 2,550 training images, 224 validation images and 226 test images.
-
-**Reproducibility note:** the split uses Python's random sampling without a fixed random seed in the split function. Consequently, a fresh run may produce different subsets and different metrics. The original notebooks are retained unchanged; this repository does not claim deterministic reproduction.
-
-**Dataset note:** the dataset is not redistributed in this repository. Users must verify the dataset's source, license, terms of use and continued availability before downloading or using it. The Google Drive download reference in the original notebooks may no longer be available.
-
-## Run in Google Colab
-
-The notebooks were authored for a Google Colab workflow.
-
-1. Clone or download this repository.
-2. Open either notebook in Google Colab.
-3. Select a runtime with GPU acceleration if available.
-4. Review the dataset download cell and verify that the dataset source is still accessible and permitted for your use.
-5. Run the notebook cells in order.
-
-The notebooks contain environment-specific paths and legacy package/API usage. A modern Colab runtime may require dependency or code compatibility adjustments. Such adjustments have intentionally not been applied to the original notebooks in this repository.
-
-## Dependencies
-
-The transfer-learning notebook records TensorFlow **2.7.0** and TensorFlow Hub **0.12.0**. See `requirements.txt` for a starting point. These are historical notebook dependencies, not a guarantee that the notebooks will run unchanged in current environments.
-
-## Scope and limitations
+## Limitations and responsible use
 
 - This is an academic image-classification experiment, not a clinically validated diagnostic system.
-- The task is binary classification (`yes` vs. `no`); the notebooks do not provide tumor localization, segmentation, grading or subtype diagnosis.
-- The saved outputs are reported as recorded, and have not been independently re-evaluated.
-- The dataset provenance, patient-level separation, duplicate-image overlap and external validation have not been established by the supplied files.
-- High accuracy on this dataset should not be interpreted as evidence of clinical performance.
+- The task is binary classification only. The models do not perform tumor localization, segmentation, grading or subtype diagnosis.
+- The supplied material does not establish patient-level separation, duplicate-image checks or external clinical validation.
+- High accuracy on this dataset must not be interpreted as evidence of clinical readiness.
+- The repository does not include the full thesis PDF or patient images.
 
-## Thesis information
+## Thesis metadata
 
-See [`docs/research_summary.md`](docs/research_summary.md) for bibliographic metadata and a concise description of the thesis. The full thesis PDF is intentionally not included in this repository; the project page provides metadata rather than redistributing the thesis.
+See [`docs/research_summary.md`](docs/research_summary.md) for the thesis title, author, degree, institution and supervisor. The full thesis is intentionally not included; this repository provides metadata and a research summary only.
 
 ## Citation
 
-If you use or refer to this repository, cite it using the metadata in [`CITATION.cff`](CITATION.cff). The thesis details are provided for identification; no DOI or publication URL has been supplied.
+See [`CITATION.cff`](CITATION.cff) for repository citation metadata.
 
 ## License
 
-No software license has been selected for this repository yet. Until a license is added, the default copyright restrictions apply; do not assume that the code may be reused, modified or redistributed.
+No software license has been selected for this repository. Until a license is added, standard copyright restrictions apply; do not assume that the code may be reused, modified or redistributed.
