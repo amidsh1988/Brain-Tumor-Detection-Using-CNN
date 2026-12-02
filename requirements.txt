@@ -1,0 +1,14 @@
+# Historical environment recorded in the notebooks:
+# TensorFlow 2.7.0
+# TensorFlow Hub 0.12.0
+#
+# This is a starting dependency list, not a tested lockfile.
+tensorflow==2.7.0
+tensorflow-hub==0.12.0
+numpy
+pandas
+matplotlib
+scikit-learn
+Pillow
+h5py
+google-drive-downloader

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this research repository, please cite the associated master's thesis and identify the repository version you used."
+title: "Brain Tumor Detection in MRI Images Using Convolutional Neural Networks"
+authors:
+  - family-names: "Seyedhashemi"
+    given-names: "Seyed Amid"
+type: software
+abstract: "Research notebooks for binary brain MRI image classification using a CNN trained from scratch and transfer learning with an Inception-v3 feature extractor."
