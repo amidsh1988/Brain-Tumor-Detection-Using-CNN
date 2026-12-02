@@ -29,3 +29,14 @@ The notebooks are retained as supplied, apart from their filenames and directory
 ## Publication and thesis access
 
 The full thesis PDF is not included in this repository. This page provides metadata and a research summary only. Confirm institutional requirements and obtain any required permission before publicly distributing the full thesis or a separate paper.
+
+
+## Pretrained architectures compared in the thesis
+
+The thesis identifies three pretrained architectures for transfer-learning comparison:
+
+- ResNet-v2-152
+- Inception-v3
+- Inception-ResNet-v2
+
+The supplied transfer-learning notebook implements Inception-v3. The supplied files do not include separate runnable notebooks for ResNet-v2-152 or Inception-ResNet-v2.

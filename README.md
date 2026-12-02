@@ -8,6 +8,14 @@ The repository preserves the original research notebooks. The notebooks have bee
 
 The thesis investigates a CNN-based approach to brain MRI image classification and compares a CNN trained from scratch with transfer learning using pretrained image feature extractors.
 
+The thesis compares the proposed CNN with **three pretrained architectures** using transfer learning:
+
+1. **ResNet-v2-152**
+2. **Inception-v3**
+3. **Inception-ResNet-v2**
+
+The thesis abstract reports accuracy figures of 98% for ResNet-v2-152, 98% for Inception-v3 and 97% for Inception-ResNet-v2, compared with 99% for the proposed CNN. These are figures reported by the thesis and are not independently reproduced by the supplied notebooks.
+
 Two experiment notebooks are included:
 
 | Notebook | Experiment | Recorded test accuracy | Recorded ROC-AUC |
@@ -48,15 +56,34 @@ Recorded test evaluation:
 - Test samples: **226**
 - Confusion matrix (as printed in the notebook): `[[109, 4], [3, 110]]`
 
-### 2. Transfer learning with Inception-v3
+### 2. Transfer learning with pretrained architectures
 
-The second notebook uses the TensorFlow Hub Inception-v3 feature-vector module (`inception_v3/feature_vector/5`). The feature extractor is configured as non-trainable (`do_fine_tuning = False`); a task-specific classifier is placed on top and trained for binary classification.
+The thesis compares three pretrained CNN architectures:
+
+- **ResNet-v2-152** — a 152-layer residual network.
+- **Inception-v3** — an Inception-family convolutional architecture.
+- **Inception-ResNet-v2** — combines Inception modules with residual connections.
+
+The supplied transfer-learning notebook implements **Inception-v3** using the TensorFlow Hub feature-vector module (`inception_v3/feature_vector/5`). The feature extractor is configured as non-trainable (`do_fine_tuning = False`); a task-specific classifier is placed on top and trained for binary classification.
+
+The thesis also reports experiments with ResNet-v2-152 and Inception-ResNet-v2, but separate runnable notebooks for those two architectures were not among the files supplied for this repository. They are documented as thesis experiments, not as runnable implementations included here.
 
 Recorded test evaluation:
 - Test accuracy: **0.9867**
 - ROC-AUC: **0.9958**
 - Test samples: **226**
 - Confusion matrix (as printed in the notebook): `[[111, 2], [1, 112]]`
+
+### Pretrained-model accuracy reported in the thesis abstract
+
+| Architecture | Thesis-reported accuracy |
+|---|---:|
+| ResNet-v2-152 | 98% |
+| Inception-v3 | 98% |
+| Inception-ResNet-v2 | 97% |
+| Proposed custom CNN | 99% |
+
+These rounded figures are transcribed from the thesis abstract. The thesis's experimental-results chapter also includes training/validation results and a broader evaluation table; these figures should not be assumed to represent the same evaluation split as the saved notebook test metrics.
 
 ## Dataset and preprocessing
 
